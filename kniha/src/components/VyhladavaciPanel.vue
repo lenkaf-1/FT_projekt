@@ -30,7 +30,10 @@ function vyberKategoriu(hodnota) {
 <template>
   <div class="vyhladavanie-box">
     <form @submit.prevent="odoslatFormular" class="formular">
+      <label for="hladany-text" class="skryte">Hľadať jedlo</label>
       <input
+        id="hladany-text"
+        name="hladany-text"
         v-model="hladanyText"
         type="text"
         placeholder="Zadaj názov jedla (napr. Chicken, Pasta, Cake)..."
@@ -43,6 +46,7 @@ function vyberKategoriu(hodnota) {
       <button
         v-for="kat in kategorie"
         :key="kat.hodnota"
+        type="button"
         @click="vyberKategoriu(kat.hodnota)"
         :class="['kat-tlacidlo', { aktivna: vybranaKategoria === kat.hodnota }]"
       >
@@ -64,6 +68,14 @@ function vyberKategoriu(hodnota) {
   display: flex;
   gap: 10px;
   margin-bottom: 15px;
+}
+.skryte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 .vstup {
   flex: 1;
