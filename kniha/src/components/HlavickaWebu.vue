@@ -2,7 +2,7 @@
 import { RouterLink } from "vue-router";
 import { useKucharkaStore } from "@/stores/kucharkaStore";
 
-const obchod = useKucharkaStore();
+const store = useKucharkaStore();
 </script>
 
 <template>
@@ -12,10 +12,10 @@ const obchod = useKucharkaStore();
       <nav class="odkazy">
         <RouterLink to="/">Recepty</RouterLink>
         <RouterLink to="/oblubene">
-          Obľúbené ({{ obchod.pocetOblubenych }})
+          Obľúbené ({{ store.pocetOblubenych }})
         </RouterLink>
         <RouterLink to="/nakup">
-          Nákupný zoznam ({{ obchod.pocetPoloziekNakupu }})
+          Nákupný zoznam ({{ store.pocetPoloziekNakupu }})
         </RouterLink>
       </nav>
     </div>

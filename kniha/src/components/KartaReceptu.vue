@@ -9,14 +9,14 @@ const props = defineProps({
   },
 });
 
-const obchod = useKucharkaStore();
+const store = useKucharkaStore();
 </script>
 
 <template>
   <article class="karta">
     <img :src="recept.strMealThumb" :alt="recept.strMeal" class="obrazok" />
     <div class="obsah">
-      <span v-if="recept.strCategory" class="stitek">{{
+      <span v-if="recept.strCategory" class="stitok">{{
         recept.strCategory
       }}</span>
       <h3 class="nazov">{{ recept.strMeal }}</h3>
@@ -27,15 +27,15 @@ const obchod = useKucharkaStore();
         </RouterLink>
 
         <button
-          @click="obchod.prepniOblubeny(recept)"
+          @click="store.prepniOblubeny(recept)"
           class="srdce-btn"
           :title="
-            obchod.jeOblubeny(recept.idMeal)
+            store.jeOblubeny(recept.idMeal)
               ? 'Odobrať z obľúbených'
               : 'Pridať do obľúbených'
           "
         >
-          {{ obchod.jeOblubeny(recept.idMeal) ? "❤️" : "🤍" }}
+          {{ store.jeOblubeny(recept.idMeal) ? "❤️" : "🤍" }}
         </button>
       </div>
     </div>
@@ -67,7 +67,7 @@ const obchod = useKucharkaStore();
   flex-direction: column;
   justify-content: space-between;
 }
-.stitek {
+.stitok {
   font-size: 12px;
   background: #ffe0b2;
   color: #e65100;

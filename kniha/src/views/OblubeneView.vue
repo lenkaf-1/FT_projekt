@@ -3,14 +3,14 @@ import { useKucharkaStore } from "@/stores/kucharkaStore";
 import KartaReceptu from "@/components/KartaReceptu.vue";
 import { RouterLink } from "vue-router";
 
-const obchod = useKucharkaStore();
+const store = useKucharkaStore();
 </script>
 
 <template>
   <div>
     <h1 class="nadpis-sekcie">Moje obľúbené recepty</h1>
 
-    <div v-if="obchod.oblubeneRecepty.length === 0" class="prazdne">
+    <div v-if="store.oblubeneRecepty.length === 0" class="prazdne">
       <p>Zatiaľ nemáš uložené žiadne obľúbené recepty.</p>
       <RouterLink to="/" class="tlacidlo" style="margin-top: 15px">
         Prejsť na výber receptov
@@ -19,7 +19,7 @@ const obchod = useKucharkaStore();
 
     <div v-else class="mriezka-receptov">
       <KartaReceptu
-        v-for="recept in obchod.oblubeneRecepty"
+        v-for="recept in store.oblubeneRecepty"
         :key="recept.idMeal"
         :recept="recept"
       />

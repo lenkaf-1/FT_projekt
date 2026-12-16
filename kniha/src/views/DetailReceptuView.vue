@@ -5,7 +5,7 @@ import { useKucharkaStore } from "@/stores/kucharkaStore";
 import ZoznamIngrediencii from "@/components/ZoznamIngrediencii.vue";
 
 const route = useRoute();
-const obchod = useKucharkaStore();
+const store = useKucharkaStore();
 
 const recept = ref(null);
 const nacitavaSa = ref(true);
@@ -61,9 +61,9 @@ onMounted(async () => {
             Kategória: <strong>{{ recept.strCategory }}</strong> | Kuchyňa:
             <strong>{{ recept.strArea }}</strong>
           </p>
-          <button @click="obchod.prepniOblubeny(recept)" class="tlacidlo">
+          <button @click="store.prepniOblubeny(recept)" class="tlacidlo">
             {{
-              obchod.jeOblubeny(recept.idMeal)
+              store.jeOblubeny(recept.idMeal)
                 ? "Odobrať z obľúbených"
                 : "Pridať do obľúbených"
             }}
@@ -73,7 +73,7 @@ onMounted(async () => {
 
       <ZoznamIngrediencii
         :ingrediencie="zoznamSurovin"
-        @pridat-do-nakupu="obchod.pridajDoNakupu"
+        @pridat-do-nakupu="store.pridajDoNakupu"
       />
 
       <h3>Postup prípravy:</h3>

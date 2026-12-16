@@ -3,12 +3,12 @@ import { ref } from "vue";
 import { useKucharkaStore } from "@/stores/kucharkaStore";
 import PolozkaNakupu from "@/components/PolozkaNakupu.vue";
 
-const obchod = useKucharkaStore();
+const store = useKucharkaStore();
 const novaPolozka = ref("");
 
 function pridatPolozku() {
   if (novaPolozka.value.trim()) {
-    obchod.pridajDoNakupu(novaPolozka.value);
+    store.pridajDoNakupu(novaPolozka.value);
     novaPolozka.value = "";
   }
 }
@@ -28,17 +28,17 @@ function pridatPolozku() {
       <button type="submit" class="tlacidlo">Pridať</button>
     </form>
 
-    <p v-if="obchod.nakupnyZoznam.length === 0">
+    <p v-if="store.nakupnyZoznam.length === 0">
       Tvoj nákupný zoznam je prázdny.
     </p>
 
     <ul v-else class="zoznam">
       <PolozkaNakupu
-        v-for="polozka in obchod.nakupnyZoznam"
+        v-for="polozka in store.nakupnyZoznam"
         :key="polozka.id"
         :polozka="polozka"
-        @prepnut="obchod.prepniStavPolozky"
-        @zmazat="obchod.odstranZNakupu"
+        @prepnut="store.prepniStavPolozky"
+        @zmazat="store.odstranZNakupu"
       />
     </ul>
   </div>
